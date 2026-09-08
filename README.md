@@ -1,43 +1,51 @@
-# AI-Course-Assistant
-Deep Learning Class Project
-Team Member's Name
+# Cybersecurity Incident-Triage Agent: An Evidence-Grounded LLM System for Alert Investigation
 
-Zhenting
+Team member: Zhenting Wan
 
-Abstract
+Selected track: Option 2 — LLMs + AI Agent System (Evaluation-First)
 
-AI Course Assistant is an evaluation-first AI assistant designed to help students understand and navigate course materials such as lecture slides, textbooks, homework assignments, notes, and course policies. The system uses a Large Language Model (LLM) together with Retrieval-Augmented Generation (RAG) and an AI agent workflow to provide grounded, course-specific answers rather than relying only on the model's internal knowledge.
+# Abstract
 
-The assistant will use advanced retrieval techniques, including hybrid keyword and semantic search, reranking, and citation-based evidence grounding. A Planner–Executor–Critic agent architecture will allow the system to decompose complex questions, use external tools when needed, and verify its own answers before responding. The system will also maintain stateful student memory so that it can remember learning progress, previously discussed topics, and areas where additional explanation may be useful.
+Security operations centers receive thousands of alerts from identity, endpoint,
+network, and cloud systems. Many alerts are duplicated, incomplete, or benign,
+while a small number may indicate a serious attack. Manual triage requires an
+analyst to correlate logs, identify attack techniques, consult threat-
+intelligence sources, determine severity, and recommend next steps.
 
-A major focus of this project is evaluation and reliability. The same evaluation dataset will be used to compare multiple LLMs, including at least one open-source model. The system will be evaluated using metrics such as answer accuracy, retrieval quality, citation accuracy, hallucination rate, latency, and cost. Additional ablation experiments will investigate the contribution of hybrid RAG, agentic reasoning, and long-term memory.
+This project proposes an evidence-grounded LLM agent that assists analysts with
+that investigation. The system will produce an auditable triage report instead
+of an unsupported conversational answer. Every important conclusion must be
+linked to retrieved evidence or explicitly marked as uncertain.
 
-The goal is to demonstrate that an AI course assistant can provide useful and personalized educational support while remaining grounded in the provided course knowledge and measurable through a reproducible evaluation framework.
+## Literature & SOTA Survey Results
 
-Selected Track
+The following recent papers and models were selected because they are directly related to LLM-based cybersecurity analysis, threat intelligence, SOC operations, Advanced RAG, agent systems, and evaluation.
 
-Option 2 — LLMs + AI Agent System (Evaluation-First)
+| Year      | Paper / Model                                                                                                                       | Main Contribution                                                                                                                                                                                                                                             | Relevance to This Project                                                                                                                                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2024      | [CTIBench: A Benchmark for Evaluating LLMs in Cyber Threat Intelligence](https://arxiv.org/html/2406.07599v3)                       | Introduces benchmark tasks for CTI multiple-choice reasoning, vulnerability mapping, CVSS severity prediction, ATT&CK technique extraction, and threat-actor attribution. It evaluates commercial and open-source LLMs.                                       | Provides useful evaluation-task ideas and metrics for incident classification, severity prediction, and ATT&CK mapping.                                                                                            |                                                                                                                    |
+| 2024      | [CyberSecEval 2: A Wide-Ranging Cybersecurity Evaluation Suite for LLMs](https://arxiv.org/html/2404.13161v1)                       | Evaluates LLM cybersecurity capabilities and risks, including prompt injection, code-interpreter abuse, unsafe cyber assistance, and false refusals.                                                                                                          | Provides security-testing ideas for the agent’s guardrails, retrieved-document prompt injection tests, and safety–utility evaluation.                                                                              |
+| 2024      | [IntelEX: A LLM-driven Attack-level Threat Intelligence Extraction Framework](https://arxiv.org/html/2412.10872v1)                  | Extracts attack-level intelligence from CTI reports, including ordered tactics, techniques, procedures, entities, and relationships. It combines an LLM with an external vector database and an LLM-based judgment module.                                    | Closely relates to the proposed ATT&CK mapping, attack-sequence extraction, Advanced RAG, and critic-based hallucination reduction.                                                                                |
+| 2025      | [Advancing Autonomous Incident Response: Leveraging LLMs and Cyber Threat Intelligence](https://arxiv.org/html/2508.10677v1)        | Proposes a hybrid RAG incident-response system that combines vector retrieval with structured CTI-platform searches. It evaluates real-world and simulated alerts using relevance, context relevance, and groundedness.                                       | This is the closest prior work to the proposed system. Our project must go beyond hybrid RAG by emphasizing controlled multi-model comparison, uncertainty handling, evidence provenance, and tool-use evaluation. |
+| 2025      | [LLMs in the SOC: An Empirical Study of Human-AI Collaboration in Security Operations Centres](https://arxiv.org/html/2508.18947v1) | Analyzes 3,090 queries from 45 SOC analysts over 10 months. It finds that analysts mainly use LLMs for telemetry interpretation, command analysis, communication, and context building while retaining final decision authority.                              | Supports a human-in-the-loop design in which the agent assists analysts instead of autonomously executing high-impact remediation.                                                                                 |
+| 2025      | [SecureBERT 2.0: Advanced Language Model for Cybersecurity Intelligence](https://arxiv.org/abs/2510.00240)                          | Introduces a cybersecurity-specialized encoder model based on ModernBERT for semantic search, cybersecurity entity extraction, semantic analysis, and vulnerability detection.                                                                                | Could be evaluated as a domain-specific retrieval, reranking, or entity-extraction component alongside general-purpose LLMs.                        
 
-The project is designed to satisfy the requirements of the LLM + AI Agent System track by combining:
+# AI Critique Summary
+## Overall assessment
 
-A vertical AI application for education
+Your project is **relevant and technically strong, but the current version is only moderately novel**.
 
-An LLM-powered conversational interface
+The generic idea—“an LLM agent that uses RAG and tools to investigate cybersecurity alerts”—is entering a crowded area. A recent paper already proposes hybrid CTI retrieval, alert enrichment, LLM-generated response plans, and evaluation on real and simulated alerts. [Advancing Autonomous Incident Response](https://arxiv.org/html/2508.10677v1)
 
-Advanced RAG with real course knowledge sources
+I would rate it:
 
-Hybrid retrieval and reranking
+| Dimension                                                   | Assessment  |
+| ----------------------------------------------------------- | ----------- |
+| Practical value                                             | Very high   |
+| Technical difficulty                                        | High        |
+| Current novelty                                             | Moderate    |
+| Red-ocean risk                                              | Medium-high |
+| Course-project suitability                                  | Excellent   |
+| Publication potential as currently defined                  | Limited     |
+| Publication potential after narrowing the research question | Good        |
 
-A Planner–Executor–Critic agent architecture
-
-Multiple tools for retrieval, calculation, and analysis
-
-Stateful long-term student memory
-
-Citation and grounding verification
-
-Multi-model comparison, including an open-source LLM
-
-A test set with at least 50 evaluation cases
-
-Quantitative evaluation of accuracy, reliability, latency, and cost
