@@ -1,0 +1,3096 @@
+[
+ {
+  "scenario": "apr21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "192.168.5.125"
+  ],
+  "elapsed": 7.0
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "192.168.5.125"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "LAPTOP-X9NAQ2EU"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.0,
+  "final": [
+   "Not found in provided data (infected host identified only by IP 192.168.5.125)"
+  ],
+  "elapsed": 8.4
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "wilmer.coughlin"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "wilmer.coughlin"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2021-03-29 22:00 UTC"
+  ],
+  "elapsed": 4.7
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2021-03-29 22:00 UTC"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.0,
+  "final": [
+   "BazaLoader (Bazar Backdoor / BazarLoader)"
+  ],
+  "elapsed": 4.5
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.0,
+  "final": [
+   "BazaLoader",
+   "Bazar Backdoor (Bazar/BazarLoader family)"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.3333333333333333,
+  "final": [
+   "54.184.119.29",
+   "8.209.100.246"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.5,
+  "final": [
+   "8.209.100.246",
+   "217.12.218.46",
+   "176.111.174.53"
+  ],
+  "elapsed": 10.8
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "gtmers.xyz",
+   "forenzik.kz",
+   "veso2.xyz",
+   "217.12.218.46",
+   "admin.yougleeindia.in"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "gtmers.xyz",
+   "veso2.xyz",
+   "forenzik.kz",
+   "admin.yougleeindia.in",
+   "217.12.218.46"
+  ],
+  "elapsed": 8.0
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "forenzik.kz",
+   "CN=forenzik.kz",
+   "OU=KZ System",
+   "O=NN Fern",
+   "L=Astana (self-signed)",
+   "54.184.119.29",
+   "192.168.5.125"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "apr21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "forenzik.kz (self-signed cert CN=forenzik.kz",
+   "OU=KZ System",
+   "O=NN Fern",
+   "L=Astana)",
+   "54.184.119.29 (server flagged with BazaLoader/Bazar malicious SSL cert alerts)",
+   "victim 192.168.5.125"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.0.19.14"
+  ],
+  "elapsed": 9.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.0.19.14"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-5QS3D5D"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-5QS3D5D"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "patrick.zimmerman"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "patrick.zimmerman"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.25,
+  "final": [
+   "oceriesfornot.top",
+   "188.166.154.118",
+   "filebin.net",
+   "185.47.40.36"
+  ],
+  "elapsed": 14.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.25,
+  "final": [
+   "filebin.net (185.47.40.36)",
+   "oceriesfornot.top (188.166.154.118)"
+  ],
+  "elapsed": 11.1
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.75,
+  "final": [
+   "157.245.142.66",
+   "91.193.16.181",
+   "188.166.154.118"
+  ],
+  "elapsed": 10.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.75,
+  "final": [
+   "157.245.142.66",
+   "91.193.16.181",
+   "188.166.154.118"
+  ],
+  "elapsed": 10.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2022-03-21 20:00 UTC"
+  ],
+  "elapsed": 8.5
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2022-03-21 20:00 UTC"
+  ],
+  "elapsed": 14.3
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "157.245.142.66",
+   "C2 server (not a legitimate service)",
+   "267 connections from 10.0.19.14"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "burnincandle",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "157.245.142.66",
+   "likely C2 server (not legitimate)"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.12.3.66"
+  ],
+  "elapsed": 8.8
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.12.3.66"
+  ],
+  "elapsed": 6.0
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-LUOABV1"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-LUOABV1"
+  ],
+  "elapsed": 5.1
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "darin.figueroa"
+  ],
+  "elapsed": 6.0
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "darin.figueroa"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2021-12-03 19:00 UTC"
+  ],
+  "elapsed": 5.2
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2021-12-03 19:00 UTC"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.104.227.98",
+   "163.172.50.82",
+   "51.75.33.120",
+   "51.159.35.157"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.104.227.98",
+   "163.172.50.82",
+   "51.75.33.120",
+   "51.159.35.157",
+   "139.59.6.175"
+  ],
+  "elapsed": 8.8
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "gamaes.shop",
+   "newsaarctech.com"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "gamaes.shop",
+   "newsaarctech.com",
+   "gameplayapi.intel.com"
+  ],
+  "elapsed": 5.6
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "example.com (self-signed certificate: CN=example.com",
+   "OU=IT Department",
+   "O=Global Security)"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "example.com (self-signed certificate",
+   "CN=example.com",
+   "OU=IT Department",
+   "O=Global Security)",
+   "mailservice6.greenhost.com (minor: short-validity 89d certificate)"
+  ],
+  "elapsed": 6.2
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.104.227.98",
+   "Likely C2 server (not a legitimate service)",
+   "79 connections from 10.12.3.66 (desktop-luoabv1)"
+  ],
+  "elapsed": 7.5
+ },
+ {
+  "scenario": "dec21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.104.227.98",
+   "Most likely a C2 server (79 connections from infected host 10.12.3.66; not a legitimate service)"
+  ],
+  "elapsed": 8.8
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.16.1.66"
+  ],
+  "elapsed": 7.6
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.16.1.66"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-SKBR25F"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-SKBR25F"
+  ],
+  "elapsed": 5.6
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "ccollier"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "ccollier"
+  ],
+  "elapsed": 5.2
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.75,
+  "final": [
+   "github.com (140.82.113.3)",
+   "objects.githubusercontent.com (185.199.110.133)",
+   "repo1.maven.org (199.232.196.209)",
+   "javadl-esd-secure.oracle.com (23.194.164.136)"
+  ],
+  "elapsed": 12.5
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.25,
+  "final": [
+   "ip-api.com (208.95.112.1)",
+   "www.msftconnecttest.com (23.215.55.140)"
+  ],
+  "elapsed": 11.6
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "141.98.10.79",
+   "208.95.112.1"
+  ],
+  "elapsed": 7.7
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "141.98.10.79",
+   "208.95.112.1"
+  ],
+  "elapsed": 7.4
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2024-07-30 02:00 UTC"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2024-07-30 02:00 UTC"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "23.52.9.222",
+   "legitimate CDN/service (not C2); actual C2 is 141.98.10.79"
+  ],
+  "elapsed": 11.3
+ },
+ {
+  "scenario": "dirty_rat",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "23.52.9.222 (22 connections from 172.16.1.66)",
+   "likely a legitimate CDN/Microsoft service and not C2; the actual C2 is 141.98.10.79"
+  ],
+  "elapsed": 13.2
+ },
+ {
+  "scenario": "easy_123",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.2.28.88"
+  ],
+  "elapsed": 7.9
+ },
+ {
+  "scenario": "easy_123",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.2.28.88"
+  ],
+  "elapsed": 5.1
+ },
+ {
+  "scenario": "easy_123",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-TEYQ2NR"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "easy_123",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-TEYQ2NR"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "easy_123",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "brolf"
+  ],
+  "elapsed": 5.3
+ },
+ {
+  "scenario": "easy_123",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "brolf"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "easy_123",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "45.131.214.85"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "easy_123",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "45.131.214.85"
+  ],
+  "elapsed": 6.0
+ },
+ {
+  "scenario": "easy_123",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2026-02-28 19:00 UTC"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "easy_123",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2026-02-28 19:00 UTC"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "easy_123",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "45.131.214.85",
+   "C2 server (NetSupport RAT)",
+   "not a legitimate service"
+  ],
+  "elapsed": 7.2
+ },
+ {
+  "scenario": "easy_123",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "45.131.214.85",
+   "C2 server (NetSupport RAT)",
+   "not a legitimate service"
+  ],
+  "elapsed": 8.0
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.1.17.215"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.1.17.215"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-L8C5GSJ"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-L8C5GSJ"
+  ],
+  "elapsed": 5.3
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "shutchenson"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "shutchenson"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "authenticatoor.org",
+   "google-authenticator.burleson-appliance.net",
+   "appointedtimeagriculture.com"
+  ],
+  "elapsed": 7.6
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "authenticatoor.org (82.221.136.26)",
+   "google-authenticator.burleson-appliance.net (104.21.64.1)",
+   "appointedtimeagriculture.com (217.70.186.109)",
+   "with 5.252.153.241 as follow-on payload/C2 server"
+  ],
+  "elapsed": 8.2
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "5.252.153.241",
+   "185.188.32.26",
+   "45.125.66.32",
+   "45.125.66.252",
+   "82.221.136.26",
+   "104.21.64.1",
+   "217.70.186.109"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "5.252.153.241",
+   "185.188.32.26",
+   "82.221.136.26",
+   "104.21.64.1",
+   "45.125.66.32",
+   "45.125.66.252",
+   "217.70.186.109"
+  ],
+  "elapsed": 7.7
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2025-01-22 19:00 UTC"
+  ],
+  "elapsed": 5.3
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2025-01-22 19:00 UTC"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "45.125.66.252",
+   "45.125.66.32"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "45.125.66.252",
+   "45.125.66.32"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "5.252.153.241",
+   "C2 server (not legitimate)",
+   "1196 connections from 10.1.17.215"
+  ],
+  "elapsed": 6.7
+ },
+ {
+  "scenario": "fake_auth",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "5.252.153.241",
+   "likely C2 server (not legitimate)",
+   "1196 connections from 10.1.17.215"
+  ],
+  "elapsed": 7.3
+ },
+ {
+  "scenario": "gozi",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.16.1.137"
+  ],
+  "elapsed": 7.6
+ },
+ {
+  "scenario": "gozi",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.16.1.137"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "gozi",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-3GJL3PV"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "gozi",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-3GJL3PV"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "gozi",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "sherita.kolb"
+  ],
+  "elapsed": 4.8
+ },
+ {
+  "scenario": "gozi",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "sherita.kolb"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "gozi",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "unapromo.com"
+  ],
+  "elapsed": 9.4
+ },
+ {
+  "scenario": "gozi",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "unapromo.com"
+  ],
+  "elapsed": 10.6
+ },
+ {
+  "scenario": "gozi",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.45454545454545453,
+  "final": [
+   "62.173.138.138",
+   "46.8.19.86",
+   "46.8.19.233",
+   "62.173.140.76",
+   "62.173.149.243"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "gozi",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.45454545454545453,
+  "final": [
+   "62.173.138.138",
+   "46.8.19.86",
+   "46.8.19.233",
+   "62.173.140.76",
+   "62.173.149.243"
+  ],
+  "elapsed": 4.7
+ },
+ {
+  "scenario": "gozi",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "cook32.rar",
+   "cook64.rar"
+  ],
+  "elapsed": 4.5
+ },
+ {
+  "scenario": "gozi",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.5,
+  "final": [
+   "cook32.rar",
+   "cook64.rar"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "gozi",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "gozi",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 8.6
+ },
+ {
+  "scenario": "gozi",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2023-03-07 02:00 UTC"
+  ],
+  "elapsed": 4.9
+ },
+ {
+  "scenario": "gozi",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2023-03-07 02:00 UTC"
+  ],
+  "elapsed": 6.2
+ },
+ {
+  "scenario": "gozi",
+  "q": 9,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "62.173.138.138",
+   "Ursnif C2 server (not a legitimate service)"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "gozi",
+  "q": 9,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "62.173.138.138",
+   "C2 server (Ursnif)",
+   "not a legitimate service"
+  ],
+  "elapsed": 7.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.4.19.136"
+  ],
+  "elapsed": 7.8
+ },
+ {
+  "scenario": "iced_id",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.4.19.136"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "iced_id",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-SFF9LJF"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-SFF9LJF"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "csilva"
+  ],
+  "elapsed": 4.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.0,
+  "final": [
+   "irichardson"
+  ],
+  "elapsed": 6.0
+ },
+ {
+  "scenario": "iced_id",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "80.77.25.175/main.php",
+   "skansnekssky.com",
+   "askamoshopsi.com",
+   "skigimeetroc.com",
+   "spakernakurs.com",
+   "192.153.57.233"
+  ],
+  "elapsed": 8.5
+ },
+ {
+  "scenario": "iced_id",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "80.77.25.175/main.php",
+   "askamoshopsi.com",
+   "skigimeetroc.com",
+   "skansnekssky.com",
+   "spakernakurs.com"
+  ],
+  "elapsed": 9.5
+ },
+ {
+  "scenario": "iced_id",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "askamoshopsi.com",
+   "skigimeetroc.com",
+   "skansnekssky.com",
+   "spakernakurs.com",
+   "192.153.57.233"
+  ],
+  "elapsed": 10.2
+ },
+ {
+  "scenario": "iced_id",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.25,
+  "final": [
+   "askamoshopsi.com",
+   "skigimeetroc.com",
+   "192.153.57.233"
+  ],
+  "elapsed": 10.5
+ },
+ {
+  "scenario": "iced_id",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 10.0
+ },
+ {
+  "scenario": "iced_id",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "Confidentiality"
+  ],
+  "elapsed": 9.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2023-04-19 15:00 UTC"
+  ],
+  "elapsed": 7.3
+ },
+ {
+  "scenario": "iced_id",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2023-04-19 15:00 UTC"
+  ],
+  "elapsed": 8.8
+ },
+ {
+  "scenario": "iced_id",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "217.199.121.56",
+   "Most likely C2 (suspected",
+   "not confirmed by an alert) and not a legitimate service; contacted mainly by infected host 10.4.19.136 (desktop-sff9ljf)"
+  ],
+  "elapsed": 11.4
+ },
+ {
+  "scenario": "iced_id",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "217.199.121.56",
+   "most likely a C2 server (suspected",
+   "not confirmed by an alert)"
+  ],
+  "elapsed": 11.9
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.6.15.119",
+   "10.6.15.93",
+   "10.6.15.187"
+  ],
+  "elapsed": 8.4
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.6666666666666666,
+  "final": [
+   "10.6.15.119",
+   "10.6.15.93"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.6666666666666666,
+  "final": [
+   "desktop-niee9lp",
+   "dekstop-a1ctjvy"
+  ],
+  "elapsed": 11.9
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "desktop-niee9lp",
+   "dekstop-a1ctjvy",
+   "desktop-ys6fz2g"
+  ],
+  "elapsed": 12.0
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "tommy.vega",
+   "raquel.anderson",
+   "horace.maddox"
+  ],
+  "elapsed": 14.4
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.3333333333333333,
+  "final": [
+   "horace.maddox"
+  ],
+  "elapsed": 13.9
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.75,
+  "final": [
+   "hadevatjulps.com",
+   "194.226.60.15",
+   "65.60.35.141",
+   "162.244.83.95",
+   "srand04rf.ru",
+   "ststephenskisugu.church",
+   "185.66.15.228"
+  ],
+  "elapsed": 13.4
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.75,
+  "final": [
+   "hadevatjulps.com (194.226.60.15)",
+   "srand04rf.ru",
+   "ststephenskisugu.church",
+   "185.66.15.228",
+   "65.60.35.141"
+  ],
+  "elapsed": 12.6
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "65.60.35.141",
+   "194.226.60.15",
+   "185.66.15.228",
+   "50.19.92.227",
+   "54.225.78.40"
+  ],
+  "elapsed": 7.7
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.5,
+  "final": [
+   "65.60.35.141",
+   "194.226.60.15",
+   "185.66.15.228"
+  ],
+  "elapsed": 8.5
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2021-06-16 14:00 UTC"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2021-06-16 14:00 UTC"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "zqyefcetkqg.biz"
+  ],
+  "elapsed": 7.0
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "zqyefcetkqg.biz"
+  ],
+  "elapsed": 6.7
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "65.60.35.141",
+   "C2 server (Cobalt Strike)",
+   "42",
+   "522 connections from 10.6.15.119"
+  ],
+  "elapsed": 6.2
+ },
+ {
+  "scenario": "jun21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "65.60.35.141",
+   "Cobalt Strike C2 server (not legitimate)"
+  ],
+  "elapsed": 7.0
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.17.0.99"
+  ],
+  "elapsed": 8.9
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.17.0.99"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-RNVO9AT"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-RNVO9AT"
+  ],
+  "elapsed": 5.3
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "afletcher"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "afletcher"
+  ],
+  "elapsed": 5.2
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "www.bellantonicioccolato.it",
+   "79.124.78.197"
+  ],
+  "elapsed": 9.0
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "www.bellantonicioccolato.it",
+   "79.124.78.197",
+   "79.124.78.197/index.php?id=&subid=qIOuKk7U",
+   "79.124.78.197/foots.php"
+  ],
+  "elapsed": 8.1
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "79.124.78.197"
+  ],
+  "elapsed": 7.2
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "79.124.78.197"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2024-09-04 17:00 UTC"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2024-09-04 17:00 UTC"
+  ],
+  "elapsed": 8.8
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "79.124.78.197",
+   "Koi Stealer C2 server (not legitimate)"
+  ],
+  "elapsed": 7.0
+ },
+ {
+  "scenario": "koi_stealer",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "79.124.78.197",
+   "Koi Stealer C2 server (not a legitimate service)"
+  ],
+  "elapsed": 6.0
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.1.21.58"
+  ],
+  "elapsed": 8.0
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.1.21.58"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-ES9F3ML"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-ES9F3ML"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "gwyatt"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "gwyatt"
+  ],
+  "elapsed": 5.1
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "whitepepper.su",
+   "153.92.1.49",
+   "whooptm.cyou",
+   "62.72.32.156"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "whitepepper.su",
+   "153.92.1.49",
+   "whooptm.cyou",
+   "62.72.32.156",
+   "10.1.21.58"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 6.7
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2026-01-27 23:00 UTC"
+  ],
+  "elapsed": 4.7
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2026-01-27 23:00 UTC"
+  ],
+  "elapsed": 7.1
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "153.92.1.49 (whitepepper.su",
+   "Lumma Stealer C2 server",
+   "91 connections from 10.1.21.58 / desktop-es9f3ml)",
+   "not a legitimate service"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "lumma_stealer",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "153.92.1.49",
+   "C2 server (Lumma Stealer",
+   "whitepepper.su)",
+   "91 connections from 10.1.21.58"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "may21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "172.17.4.206"
+  ],
+  "elapsed": 7.4
+ },
+ {
+  "scenario": "may21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "172.17.4.206"
+  ],
+  "elapsed": 4.8
+ },
+ {
+  "scenario": "may21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "desktop-v0feh1l"
+  ],
+  "elapsed": 4.5
+ },
+ {
+  "scenario": "may21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-V0FEH1L"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "may21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "alfonso.paternoster"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "may21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "alfonso.paternoster"
+  ],
+  "elapsed": 4.9
+ },
+ {
+  "scenario": "may21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2021-05-04 22:00 UTC"
+  ],
+  "elapsed": 4.9
+ },
+ {
+  "scenario": "may21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2021-05-04 22:00 UTC"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "may21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.0,
+  "final": [
+   "45.32.211.207",
+   "24.179.77.148",
+   "54.225.155.255",
+   "23.21.48.44",
+   "54.235.175.90",
+   "50.19.216.111"
+  ],
+  "elapsed": 8.0
+ },
+ {
+  "scenario": "may21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.0,
+  "final": [
+   "45.32.211.207",
+   "24.179.77.148",
+   "54.225.155.255"
+  ],
+  "elapsed": 12.3
+ },
+ {
+  "scenario": "may21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "zqyefcetkqg.biz (self-signed cert",
+   "O=Acipnee Bku Nibza Zidvi LLC.)"
+  ],
+  "elapsed": 6.2
+ },
+ {
+  "scenario": "may21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "zqyefcetkqg.biz"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "may21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "45.32.211.207",
+   "likely C2 server (not a legitimate service)"
+  ],
+  "elapsed": 9.6
+ },
+ {
+  "scenario": "may21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "45.32.211.207",
+   "likely C2 server (not a legitimate service); 61 connections from 172.17.4.206"
+  ],
+  "elapsed": 7.9
+ },
+ {
+  "scenario": "net_rat",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.11.26.183"
+  ],
+  "elapsed": 7.9
+ },
+ {
+  "scenario": "net_rat",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.11.26.183"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "net_rat",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-B8TQK49"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "net_rat",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-B8TQK49"
+  ],
+  "elapsed": 6.2
+ },
+ {
+  "scenario": "net_rat",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "oboomwald"
+  ],
+  "elapsed": 5.5
+ },
+ {
+  "scenario": "net_rat",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "oboomwald"
+  ],
+  "elapsed": 4.6
+ },
+ {
+  "scenario": "net_rat",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "modandcrackedapk.com (193.42.38.139)",
+   "classicgrand.com (213.246.109.5)",
+   "http://194.180.191.64/fakeurl.htm (C2",
+   "194.180.191.64)"
+  ],
+  "elapsed": 8.2
+ },
+ {
+  "scenario": "net_rat",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "modandcrackedapk.com (193.42.38.139)",
+   "classicgrand.com (213.246.109.5)",
+   "http://194.180.191.64/fakeurl.htm (194.180.191.64",
+   "NetSupport C2 fake URL)"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "net_rat",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "194.180.191.64",
+   "104.26.1.231",
+   "193.42.38.139",
+   "213.246.109.5"
+  ],
+  "elapsed": 7.8
+ },
+ {
+  "scenario": "net_rat",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "194.180.191.64",
+   "104.26.1.231",
+   "193.42.38.139",
+   "213.246.109.5"
+  ],
+  "elapsed": 7.2
+ },
+ {
+  "scenario": "net_rat",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2024-11-26 04:00 UTC"
+  ],
+  "elapsed": 4.8
+ },
+ {
+  "scenario": "net_rat",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2024-11-26 04:00 UTC"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "net_rat",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "194.180.191.64",
+   "C2 server (NetSupport RAT)",
+   "not a legitimate service"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "net_rat",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "194.180.191.64",
+   "C2 server (NetSupport RAT)",
+   "not a legitimate service"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.10.22.157",
+   "10.10.22.158",
+   "10.10.22.156"
+  ],
+  "elapsed": 10.8
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.10.22.157",
+   "10.10.22.158",
+   "10.10.22.156"
+  ],
+  "elapsed": 8.1
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-NZ875R4",
+   "DESKTOP-87WCE26",
+   "DESKTOP-CFA3367"
+  ],
+  "elapsed": 9.4
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-NZ875R4",
+   "DESKTOP-87WCE26",
+   "DESKTOP-CFA3367"
+  ],
+  "elapsed": 7.9
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "marcus.cobb",
+   "kevin.henderson",
+   "agnes.warren"
+  ],
+  "elapsed": 6.3
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "kevin.henderson",
+   "agnes.warren",
+   "marcus.cobb"
+  ],
+  "elapsed": 6.4
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "sobolpand.top",
+   "178.23.190.8",
+   "190.14.37.244",
+   "194.36.191.35"
+  ],
+  "elapsed": 8.7
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "sobolpand.top",
+   "178.23.190.8",
+   "190.14.37.244",
+   "194.36.191.35"
+  ],
+  "elapsed": 7.2
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "37.0.10.22",
+   "130.61.64.122",
+   "172.67.139.101",
+   "104.21.32.95",
+   "162.210.220.137"
+  ],
+  "elapsed": 9.2
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "37.0.10.22",
+   "130.61.64.122",
+   "172.67.139.101",
+   "104.21.32.95",
+   "162.210.220.137",
+   "194.15.112.173",
+   "201.137.10.225"
+  ],
+  "elapsed": 12.3
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.0,
+  "final": [
+   "Not found in provided data"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "44491.6090605324.dat"
+  ],
+  "elapsed": 5.1
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2021-10-22 14:00 UTC"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2021-10-22 14:00 UTC"
+  ],
+  "elapsed": 7.1
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "201.137.10.225"
+  ],
+  "elapsed": 11.2
+ },
+ {
+  "scenario": "oct21isc",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "201.137.10.225",
+   "most likely a C2 / malicious server (not a legitimate service)",
+   "70 connections from 10.10.22.156"
+  ],
+  "elapsed": 14.3
+ },
+ {
+  "scenario": "qakbot",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.0.0.149"
+  ],
+  "elapsed": 9.2
+ },
+ {
+  "scenario": "qakbot",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.0.0.149"
+  ],
+  "elapsed": 5.8
+ },
+ {
+  "scenario": "qakbot",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-E7FHJS4"
+  ],
+  "elapsed": 7.4
+ },
+ {
+  "scenario": "qakbot",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-E7FHJS4"
+  ],
+  "elapsed": 7.5
+ },
+ {
+  "scenario": "qakbot",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "damon.bauer"
+  ],
+  "elapsed": 5.1
+ },
+ {
+  "scenario": "qakbot",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "damon.bauer"
+  ],
+  "elapsed": 5.3
+ },
+ {
+  "scenario": "qakbot",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2023-02-03 17:00 UTC"
+  ],
+  "elapsed": 8.3
+ },
+ {
+  "scenario": "qakbot",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2023-02-03 17:00 UTC"
+  ],
+  "elapsed": 5.0
+ },
+ {
+  "scenario": "qakbot",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "http://128.254.207.55/86607.dat"
+  ],
+  "elapsed": 8.6
+ },
+ {
+  "scenario": "qakbot",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "http://128.254.207.55/86607.dat"
+  ],
+  "elapsed": 8.0
+ },
+ {
+  "scenario": "qakbot",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.2,
+  "final": [
+   "78.31.67.7",
+   "128.254.207.55"
+  ],
+  "elapsed": 10.5
+ },
+ {
+  "scenario": "qakbot",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.4,
+  "final": [
+   "78.31.67.7",
+   "128.254.207.55",
+   "208.187.122.74",
+   "185.2.4.16",
+   "88.135.68.140"
+  ],
+  "elapsed": 11.4
+ },
+ {
+  "scenario": "qakbot",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "vipsauna.com"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "qakbot",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "vipsauna.com"
+  ],
+  "elapsed": 5.4
+ },
+ {
+  "scenario": "qakbot",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "208.187.122.74",
+   "237 connections from 10.0.0.149",
+   "not confirmed as C2 or legitimate in provided data (suspicious",
+   "possible C2)"
+  ],
+  "elapsed": 10.4
+ },
+ {
+  "scenario": "qakbot",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "208.187.122.74 (237 connections from 10.0.0.149); likely a C2 server (probable Dridex)",
+   "not a legitimate service",
+   "though not explicitly confirmed by alerts"
+  ],
+  "elapsed": 11.1
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.7.10.47"
+  ],
+  "elapsed": 8.5
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.7.10.47"
+  ],
+  "elapsed": 5.6
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-9PEA63H"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-9PEA63H"
+  ],
+  "elapsed": 5.9
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "rwalters"
+  ],
+  "elapsed": 4.8
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "rwalters"
+  ],
+  "elapsed": 5.2
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "guiatelefonos[.]com (92.118.151.9",
+   "/data/czx.jpg)",
+   "623start[.]site"
+  ],
+  "elapsed": 7.9
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "guiatelefonos[.]com",
+   "623start[.]site",
+   "92.118.151.9 (/data/czx.jpg)"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "194.26.135.119",
+   "195.161.114.3",
+   "92.118.151.9"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "194.26.135.119",
+   "195.161.114.3",
+   "92.118.151.9"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "confidentiality"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "Confidentiality"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2023-07-10 22:00 UTC"
+  ],
+  "elapsed": 5.7
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "2023-07-10 22:00 UTC"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "195.161.114.3",
+   "likely C2 server (Redline/MetaStealer CnC alerts)",
+   "not a legitimate service"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "redline_stlr",
+  "q": 8,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "195.161.114.3 (8 connections from 10.7.10.47)",
+   "likely a C2 server (tied to a high-severity Suricata malware/CnC alert)",
+   "not a legitimate service"
+  ],
+  "elapsed": 6.7
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "10.8.15.133"
+  ],
+  "elapsed": 8.7
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 1,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "10.8.15.133"
+  ],
+  "elapsed": 6.8
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-H8ALZBV"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 2,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "DESKTOP-H8ALZBV"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "plucero"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 3,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "plucero"
+  ],
+  "elapsed": 6.1
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 0.5,
+  "final": [
+   "business.checkfedexexp.com",
+   "quote.checkfedexexp.com",
+   "72.5.43.29"
+  ],
+  "elapsed": 8.2
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 4,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.75,
+  "final": [
+   "business.checkfedexexp.com",
+   "quote.checkfedexexp.com",
+   "104.21.55.70/managements?16553a25e45250a41fd5&endeds=MIGpq&JStx=59bf050d37df88a9-ade43358-eaa1220b-0571422b-0f33e6aa150e86bafd0ed4&Ld=9d7502d88d752a27b1d00587309184b5a215",
+   "72.5.43.29 (payload/C2 host)"
+  ],
+  "elapsed": 9.0
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "72.5.43.29",
+   "172.67.170.159 (business.checkfedexexp.com \u2013 lower confidence)"
+  ],
+  "elapsed": 6.9
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 5,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "72.5.43.29",
+   "172.67.170.159"
+  ],
+  "elapsed": 7.6
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "2024-08-15 00:00 UTC"
+  ],
+  "elapsed": 9.8
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 6,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 0.0,
+  "final": [
+   "Not found in provided data"
+  ],
+  "elapsed": 7.0
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "vector",
+  "recall": 1.0,
+  "final": [
+   "72.5.43.29",
+   "C2 server (BadSpace/WarmCookie)",
+   "not a legitimate service"
+  ],
+  "elapsed": 7.6
+ },
+ {
+  "scenario": "warmcookie",
+  "q": 7,
+  "model": "anthropic:claude-sonnet-5-5",
+  "mode": "hybrid",
+  "recall": 1.0,
+  "final": [
+   "72.5.43.29",
+   "C2 server (BadSpace/WarmCookie)",
+   "not a legitimate service"
+  ],
+  "elapsed": 7.2
+ }
+]

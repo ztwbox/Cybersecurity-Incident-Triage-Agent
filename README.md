@@ -49,3 +49,26 @@ I would rate it:
 | Publication potential as currently defined                  | Limited     |
 | Publication potential after narrowing the research question | Good        |
 
+
+# Code in This Repository
+
+This repository builds on the open-source code of *Retrieval-Augmented LLMs for Security Incident Analysis* (CAIS 2026, MIT License; see [LICENSE](LICENSE) and [ORIGINAL_README.md](ORIGINAL_README.md)).
+
+| Path | Contents |
+|---|---|
+| `llm_analyzer/` | RAG pipeline from the paper (chunking, embeddings, FAISS retrieval, LLM clients) |
+| `chatbot/` | Incident diagnosis chatbot: hybrid BM25 + vector retrieval, evidence verification, severity and remediation ([chatbot/README.md](chatbot/README.md)) |
+| `evaluation/` | 17 malware-traffic scenarios with questions, reference answers and LLM reports |
+| `scoring/` | Recall scoring scripts and the paper's result tables |
+| `log_extraction/` | Elasticsearch / Security Onion query scripts |
+| `slides/` | Presentation deck, speaker script and benchmark data |
+
+## Quick start (Windows)
+
+```powershell
+python -m venv venv
+venv\Scripts\python.exe -m pip install -r llm_analyzer\requirements.txt -r chatbot\requirements.txt
+chatbot\start_chatbot.bat
+```
+
+Cloud models need an API key in `llm_analyzer\keys\` (for example `anthropic.txt`). That folder is git-ignored and must never be committed.

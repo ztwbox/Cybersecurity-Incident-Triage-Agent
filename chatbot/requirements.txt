@@ -1,0 +1,4 @@
+# Chatbot web front end (in addition to llm_analyzer/requirements.txt)
+fastapi==0.165.0
+uvicorn==0.55.0
+markdown-it-py==4.3.0
