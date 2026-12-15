@@ -2,3 +2,6 @@
 fastapi==0.165.0
 uvicorn==0.55.0
 markdown-it-py==4.3.0
+
+# Report analysis (report/analysis/analyze_results.py)
+scipy==1.17.1
