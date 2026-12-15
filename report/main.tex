@@ -1,0 +1,326 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ------------------------------------------------------------------ links
+\newcommand{\repourl}{https://github.com/ztwbox/Cybersecurity-Incident-Triage-Agent}
+% 2-minute demo video
+\def\videourl{https://drive.google.com/file/d/1frVgWs3zSfX8Wo4A6to4hPwyWBH0bOnQ/view?usp=sharing}
+\newcommand{\videolink}{\ifx\videourl\empty\textcolor{red}{[add video link]}\else\href{\videourl}{\textcolor{blue}{2-minute demo (Google Drive)}}\fi}
+
+% ------------------------------------------------------------------ colours
+\definecolor{cvec}{HTML}{8FA1A8}
+\definecolor{chyb}{HTML}{1A9E8F}
+\definecolor{cbad}{HTML}{E8743B}
+\definecolor{cok}{HTML}{1A9E8F}
+\definecolor{cmiss}{HTML}{E8743B}
+\definecolor{cret}{HTML}{F2C14E}
+\definecolor{cext}{HTML}{B9C4C9}
+\newcommand{\up}[1]{\textcolor{chyb!80!black}{\textbf{#1}}}
+\newcommand{\dn}[1]{\textcolor{cbad!90!black}{\textbf{#1}}}
+\newcommand{\gen}[1]{\csname @@input\endcsname generated/#1.tex }
+\input{generated/plotdata}
+
+\begin{document}
+
+\title{Hybrid Retrieval and Evidence Checking for\\LLM-Based Security Incident Analysis}
+
+\author{\IEEEauthorblockN{Zhenting Wan}
+\IEEEauthorblockA{San Jos\'e State University}
+\\[2pt]
+\textbf{Code:} \href{\repourl}{\textcolor{blue}{\nolinkurl{github.com/ztwbox/Cybersecurity-Incident-Triage-Agent}}}\quad
+\textbf{Video:} \videolink}
+
+\maketitle
+
+\begin{abstract}
+Security analysts must turn large volumes of network logs into specific answers: which host is infected, which domains served the payload, which IP is the command-and-control server. A recent study, \emph{Retrieval-Augmented LLMs for Security Incident Analysis}, showed that a dense-retrieval RAG pipeline over Security Onion logs lets large models recover most of these indicators. We reproduce that pipeline on its 17 incident scenarios and 129 questions, and extend it in two directions. First, we add a sparse BM25 index with a tokenizer that keeps indicators such as IP addresses, domains and file names intact, and fuse it with dense retrieval by reciprocal rank fusion. Second, we build an analyst-facing tool that checks every indicator in the model's answer against the evidence it was given, and adds a severity level and remediation steps. Hybrid retrieval raises retrieval recall at $k{=}5$ from 82.8\% to 89.7\%. For a local 8-billion-parameter model (Llama~3.1 8B) it raises answer recall from 60.5\% to 70.2\% (paired Wilcoxon $p{=}0.003$). For strong cloud models it gives no gain: GPT-5.2 moves from 89.7\% to 89.4\% and Claude Sonnet~5.5 from 93.4\% to 91.2\%, both within noise. Our GPT-5.2 rerun scores 21.6 points above the published figure, and we trace the gap to a model-selection bug in the released client. A failure analysis splits each missed indicator into extraction, retrieval and reasoning errors. For strong models the misses are spread across all three, while the small model mainly fails to use evidence it has already been given.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, hybrid search, BM25, security operations, incident analysis, large language models
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+Security Operations Centers (SOCs) receive far more alerts than analysts can investigate, and alert fatigue is a well-documented problem~\cite{tariq2025alertfatigue}. A field study of SOC analysts found that they already use LLMs to interpret telemetry and build context, while keeping final decisions for themselves~\cite{singh2025soc}. Network logs are a poor fit for an LLM prompt, however. One incident can produce tens of thousands of Zeek and Suricata events, and the evidence that matters (one IP address, one file name) is easy to lose.
+
+Cadet et al.~\cite{cadet2026rag} address this with a three-step pipeline. Targeted Elasticsearch queries first reduce raw logs to aggregated indicator summaries. These summaries are then embedded and indexed. At question time, the top-$k$ summaries are retrieved and passed to an LLM that must answer with an explicit list of indicators and cite its sources. On 17 malware scenarios, Claude Sonnet~4 reached 94\% recall; on a separate Active Directory attack, detection reached 100\% precision and up to 96\% recall~\cite{cadet2026rag}.
+
+We started from their released code and asked three questions:
+\begin{enumerate}
+\item \textbf{Retrieval.} Indicators are exact strings, and dense sentence embeddings represent strings such as \texttt{29842.ps1} or \texttt{10.1.17.215} poorly. Does adding lexical (BM25) retrieval help, and for which models?
+\item \textbf{Reproducibility.} Do the published model rankings hold when we rerun current models through the same pipeline?
+\item \textbf{Usability.} Can an analyst tell which parts of an answer are grounded in log evidence without reading the raw chunks?
+\end{enumerate}
+
+\noindent\textbf{Contributions.}
+\begin{itemize}
+\item A hybrid retriever (BM25 with an indicator-preserving tokenizer, fused with dense retrieval by RRF) that plugs into the original pipeline. Its vector mode reproduces the original retriever exactly (Sec.~\ref{sec:method}).
+\item A controlled comparison of vector and hybrid retrieval across three LLMs, 17 scenarios and 129 questions, with paired significance tests and a $k$ sweep (Sec.~\ref{sec:exp}). Hybrid retrieval helps the small local model significantly and does not help strong models.
+\item A per-indicator failure decomposition, an explanation of a 21.6-point gap between our GPT-5.2 rerun and the published number, and an honest account of where our own tool falls short (Sec.~\ref{sec:fail}).
+\item An open-source analyst tool with indicator-level evidence verification, a raw-evidence viewer, and severity and remediation output.
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+% =====================================================================
+\textbf{LLMs for security operations.} Benchmarks such as CTIBench~\cite{alam2024ctibench} measure LLM knowledge of threat intelligence, and CyberSecEval~2~\cite{bhatt2024cyberseceval2} measures security risks of LLMs themselves. Neither evaluates investigation of an incident's own logs. Singh et al.~\cite{singh2025soc} study how analysts use LLMs in practice and argue for human-in-the-loop designs, which motivates our evidence-first interface.
+
+\textbf{RAG for security.} RAG~\cite{lewis2020rag,gao2023ragsurvey} grounds generation in retrieved documents. CyberRAG~\cite{cyberrag2026} uses agentic retrieval for attack classification, and AgCyRAG~\cite{agcyrag2025} combines knowledge-graph and vector retrieval for log analysis. Tellache et al.~\cite{tellache2025incident} combine vector retrieval with structured threat-intelligence lookups for incident response; this is the closest prior use of hybrid retrieval in this domain. Their system retrieves external threat intelligence. We instead apply hybrid retrieval to the incident's own log summaries and measure its effect per model.
+
+\textbf{Hybrid retrieval.} BM25~\cite{robertson2009bm25} remains a strong lexical baseline. Reciprocal rank fusion (RRF)~\cite{cormack2009rrf} combines rankings without calibrating their scores. Our base pipeline uses dense embeddings from \texttt{all-mpnet-base-v2}~\cite{reimers2019sbert} and a FAISS index~\cite{johnson2017faiss}, both as in~\cite{cadet2026rag}.
+
+% =====================================================================
+\section{Methodology and System Architecture}
+\label{sec:method}
+% =====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/architecture.pdf}
+\caption{System overview. Grey boxes are the original pipeline of~\cite{cadet2026rag}; orange boxes are added in this project. The sparse index and rank fusion change only which chunks enter the prompt; the prompt template and LLM settings are unchanged.}
+\label{fig:arch}
+\end{figure*}
+
+Fig.~\ref{fig:arch} shows the system.
+
+\subsection{Base pipeline (reproduced)}
+For each scenario, Zeek, Suricata, Kerberos and TLS logs from Security Onion are reduced by eight aggregation queries (for example suspicious domains, file downloads, Suricata alerts and Kerberos host names) to JSON results. Each result is split into one or more chunks, giving 13--16 chunks per scenario (242 in total). Chunks are embedded with \texttt{all-mpnet-base-v2} and stored in FAISS. For each question, the top $k{=}7$ chunks and a short description of the network are inserted into a fixed prompt. The LLM (temperature 0.1, at most 4{,}000 output tokens, prompt capped at 60{,}000 characters) must end with \texttt{FINAL ANSWER = [...]} and \texttt{CITED CHUNKS = [...]}. All settings follow~\cite{cadet2026rag}.
+
+\subsection{Hybrid retrieval}
+\textbf{Indicator-preserving tokenizer.} Standard tokenizers split \texttt{desktop-l8c5gsj} or \texttt{29842.ps1} into fragments that also occur in unrelated chunks. Our tokenizer lower-cases the text and emits each compound token (alphanumerics joined by \texttt{. - \_ : \$ /}) \emph{and} its parts. A question that names \texttt{29842.ps1} therefore matches the full name exactly, and a question that names only \texttt{ps1} or a fragment of a host name still matches the part. We remove a small stopword list and strip plural \emph{s}.
+
+\textbf{BM25.} We score chunks with Okapi BM25 ($k_1{=}1.5$, $b{=}0.75$)~\cite{robertson2009bm25}.
+
+\textbf{Fusion.} Let $r_v(c)$ be the rank of chunk $c$ under dense similarity and $r_b(c)$ its rank under BM25, both counted from 0. The fused score is
+\begin{equation}
+s(c) = \frac{1}{60 + r_v(c)} + \mathbf{1}[\text{BM25}(c){>}0]\,\frac{1}{60 + r_b(c)},
+\end{equation}
+following RRF~\cite{cormack2009rrf}. A chunk with no keyword match gets no BM25 vote, so a question with no useful keywords falls back to the dense ranking.
+
+\textbf{Baseline fidelity.} In \texttt{vector} mode our retriever reproduces the original \texttt{SecurityRAG.search}: it takes $2k$ candidates, applies the importance weights, and re-sorts. On all 129 questions it returns the same chunks in the same order. Both modes therefore share every component except the ranking.
+
+\subsection{Analyst tool}
+We wrap the pipeline in a local web application (FastAPI back end, browser front end; Fig.~\ref{fig:ui}). The analyst picks a scenario, a model (local via Ollama, or a cloud API) and a retrieval mode, then asks questions. API keys stay on the server. Three features target trust:
+\begin{itemize}
+\item \textbf{Indicator verification.} Each item in the final answer is parsed for IPs, domains, file names, timestamps and host or account names. Each indicator is then searched for as a whole token (so \texttt{10.1.17.21} does not match inside \texttt{10.1.17.215}) in the evidence actually sent to the model. Items are marked \emph{verified}, \emph{partial}, \emph{unverified}, or \emph{n/a} when they contain no checkable indicator. Evidence that was retrieved but cut by the prompt limit is flagged separately.
+\item \textbf{Evidence viewer.} Each cited chunk opens with the matching indicators highlighted.
+\item \textbf{Severity and remediation.} A second LLM call maps the findings to one of five levels (Critical, High, Medium, Low, Informational) using a fixed rubric. Critical, for example, means confirmed C2, credential theft, lateral movement or exfiltration. The same call returns actions labelled Immediate, Short-term or Long-term that name the affected hosts and indicators.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{img/ui_full.png}
+\caption{Screenshot of the analyst tool on the \texttt{fake\_auth} scenario. The chat (left) shows the model's reasoning; the report pane (right) lists the final indicators with verification marks, the severity level and remediation steps.}
+\label{fig:ui}
+\end{figure*}
+
+% =====================================================================
+\section{Experiments, Baselines and Ablations}
+\label{sec:exp}
+% =====================================================================
+\subsection{Setup}
+\textbf{Data.} We use the benchmark of~\cite{cadet2026rag}: 17 scenarios from public malware-traffic exercises~\cite{malwaretraffic} and SANS ISC contests, with 129 questions and 218 reference indicators. We use the released, pre-computed aggregation results and embedding caches unchanged.
+
+\textbf{Models.} Llama~3.1 8B runs locally through Ollama (16K context) on one NVIDIA RTX~4080 SUPER (16\,GB). GPT-5.2 and Claude Sonnet~5.5 are called through their APIs. We also score the paper's released reports for Claude Sonnet~4, GPT-5.2 and Llama~3.1 70B.
+
+\textbf{Metric.} We use the paper's scorer unchanged. Each question's recall is the fraction of its reference indicators that appear in the model's final answer, with the scorer's lenient matching (substring, hour-level timestamps, keywords). We report the mean over the 129 questions. For each model, vector and hybrid runs share questions, prompt template, settings and scorer, and differ only in retrieval. We compare them with a paired Wilcoxon signed-rank test over questions and a 95\% bootstrap confidence interval (10{,}000 resamples) on the mean difference.
+
+\textbf{Retrieval-only metric.} To measure retrieval without an LLM, we count the 174 reference indicators whose exact string appears in at least one chunk (the other 44 are absent from the aggregated data or worded differently). Retrieval recall at $k$ is the share of these 174 that appear in the top-$k$ chunks.
+
+\subsection{Retrieval-only results}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.0cm,
+  xlabel={retrieved chunks $k$}, ylabel={retrieval recall (\%)},
+  xtick={1,3,5,7,9,11,14}, ymin=30, ymax=102,
+  grid=major, grid style={gray!20},
+  legend pos=south east, legend cell align=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}, legend style={font=\footnotesize},
+]
+\plotRetVector{color=cvec, mark=o, thick}
+\plotRetHybrid{color=chyb, mark=*, thick}
+\draw[dashed, gray] (axis cs:7,30) -- (axis cs:7,102);
+\legend{vector (paper), hybrid (ours)}
+\end{axis}
+\end{tikzpicture}
+\caption{Share of the 174 retrievable reference indicators that appear in the top-$k$ chunks. Hybrid retrieval helps most at $k{=}3$--5; at $k{=}14$ nearly the whole corpus (13--16 chunks) is retrieved and both reach 99.4\%. Dashed line: the paper's default $k{=}7$.}
+\label{fig:retk}
+\end{figure}
+
+Fig.~\ref{fig:retk} shows retrieval recall as $k$ varies. Hybrid retrieval is never worse than vector retrieval. The gain is largest at $k{=}3$ (+4.6 points) and $k{=}5$ (+6.9 points), where the budget is tight and a single exact match matters. At the paper's default $k{=}7$ the gain shrinks to +1.1 points (91.4\% vs.\ 92.5\%). This is expected: with only 13--16 chunks per scenario, $k{=}7$ already retrieves about half of the corpus.
+
+\subsection{End-to-end answer recall}
+\begin{table}[t]
+\centering
+\caption{Answer recall (\%, mean over 129 questions) at $k{=}7$. $\Delta$ is hybrid minus vector, computed before rounding; CI is the 95\% bootstrap interval of $\Delta$. Q $+/-$: questions improved/worsened; S $+/-$: scenarios improved/worsened. $p$: paired Wilcoxon test.}
+\label{tab:main}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Vector & Hybrid & $\Delta$ & 95\% CI & Q $+/-$ & S $+/-$ & $p$ \\
+\midrule
+\gen{main_rows}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=1pt, bar width=17pt, width=\columnwidth, height=5.0cm,
+  symbolic x coords={Llama 3.1 8B,GPT-5.2,Claude Sonnet 5.5},
+  xtick=data, ymin=40, ymax=100, ylabel={answer recall (\%)},
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill},
+  enlarge x limits=0.25, legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  ymajorgrids, grid style={gray!20},
+]
+\plotAnsVector{fill=cvec, draw=none}
+\plotAnsHybrid{fill=chyb, draw=none}
+\legend{vector, hybrid}
+\end{axis}
+\end{tikzpicture}
+\caption{End-to-end answer recall at $k{=}7$, same prompt and scorer. Hybrid retrieval helps the small local model and does not help the strong cloud models.}
+\label{fig:ans}
+\end{figure}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:ans} give the main result. The effect of hybrid retrieval depends on the model.
+
+\textbf{Small local model.} Llama~3.1 8B gains 9.7 points (60.5\% $\to$ 70.2\%). Twenty-two questions improve and six get worse, and the bootstrap interval excludes zero. The gain is broad: 11 of 17 scenarios improve and 2 get worse (Fig.~\ref{fig:llamadelta}). The largest gains are on \texttt{oct21isc} (+35 points), \texttt{dirty\_rat} and \texttt{dec21isc} (+25 each). The model still trails the strong models by about 20 points.
+
+\textbf{Strong models.} GPT-5.2 is unchanged ($-0.2$, $p{=}0.87$). Claude Sonnet~5.5 loses 2.2 points ($p{=}0.15$, CI $[-5.7, +0.9]$). Neither change is significant: only 9--12 of 129 questions change at all. We therefore read the result as ``no benefit'' rather than ``harm''. Claude's losses are concentrated mainly in four scenarios (\texttt{warmcookie}, \texttt{iced\_id}, \texttt{dirty\_rat}, \texttt{apr21isc}; Table~\ref{tab:scen}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=5pt, width=0.95\columnwidth, height=6.4cm,
+  y dir=reverse, llamadelta names,
+  ytick=data, xmin=-20, xmax=40,
+  xlabel={hybrid $-$ vector (points)},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  xmajorgrids, grid style={gray!20},
+]
+\plotLlamaDelta{fill=chyb, draw=none}
+\draw[gray] ({axis cs:0,oct21isc} |- {rel axis cs:0,0}) -- ({axis cs:0,oct21isc} |- {rel axis cs:0,1});
+\end{axis}
+\end{tikzpicture}
+\caption{Per-scenario change in answer recall for Llama~3.1 8B. Eleven scenarios improve, four are unchanged, two get worse.}
+\label{fig:llamadelta}
+\end{figure}
+
+\textbf{Example.} Retrieval can decide an answer even for a strong model. In the tool we asked Claude Sonnet~5.5, on \texttt{fake\_auth}, ``What PowerShell script file was downloaded by the infected host?'' (an ad-hoc question, not one of the 129). The scenario has several file-download chunks, and only one contains the file name. Dense retrieval returned three of them, but not that one, and the model answered ``Not found in provided data''. BM25 ranks the right chunk second for the terms \emph{powershell}, \emph{script} and \emph{downloaded}. With hybrid retrieval it entered the top seven, and the model answered \texttt{29842.ps1}, which the verifier marks as verified.
+
+\subsection{Ablation: retrieval depth}
+Retrieval depth matters more than retrieval method for strong models. Keeping vector retrieval and raising $k$ from 7 to 9 and 11 lifts Claude Sonnet~5.5 from 93.4\% to 94.1\% and 94.9\%. The last value is slightly above the paper's best published result (Claude Sonnet~4, 94.0\%), at a mean latency of 7.3\,s per question. This matches the retrieval-only curve: from $k{=}7$ to 11, retrieval recall rises from 91.4\% to 97.7\%. The paper itself found that larger $k$ helps strong models and can hurt weaker ones~\cite{cadet2026rag}; we did not run the small model at larger $k$.
+
+\begin{table*}[t]
+\centering
+\caption{Per-scenario answer recall (\%). ``paper'' columns are computed with the same scorer from the reports released with~\cite{cadet2026rag}. Hybrid cells are coloured \up{green} or \dn{orange} when they are higher or lower than the same model's vector run.}
+\label{tab:scen}
+\footnotesize
+\begin{tabular}{l|cc|ccc|cccc}
+\toprule
+ & \multicolumn{2}{c|}{Llama 3.1 8B} & \multicolumn{3}{c|}{GPT-5.2} & \multicolumn{4}{c}{Claude} \\
+Scenario & vector & hybrid & paper & vector & hybrid & Sonnet 4 (paper) & Sonnet 5.5 vector & Sonnet 5.5 hybrid & Sonnet 5.5 vector $k{=}11$ \\
+\midrule
+\gen{per_scenario_rows}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Reproducing the published GPT-5.2 result}
+\label{sec:gptgap}
+Our GPT-5.2 vector run scores 89.7\%, while the published figure is 68.0\%~\cite{cadet2026rag}. In the released code, the OpenAI client's \texttt{query} method defaults to \texttt{gpt-3.5-turbo}, and the analyzer calls it without a model argument. The \texttt{-{}-model} option therefore never reaches the API. The released reports are consistent with this. The paper's four OpenAI rows (GPT-4, GPT-4o, GPT-5-mini, GPT-5.2) have identical per-scenario recall in 5 of 17 scenarios, and all take 2.3--2.6\,s per question. Claude Sonnet~4 took 13.1\,s per question, and our GPT-5.2 run takes 5.3\,s. We fixed the client to pass the configured model, use \texttt{max\_completion\_tokens} for GPT-5-class models, and retry without temperature when a model rejects it. We cannot confirm which model produced the published reports. However, the evidence suggests that the published ranking understates current OpenAI models.
+
+% =====================================================================
+\section{Failure Analysis, Negative Results and Limitations}
+\label{sec:fail}
+% =====================================================================
+\subsection{Where do missed indicators come from?}
+For each of the 218 reference indicators and each run, we assign the outcome to one of four categories:
+\begin{itemize}
+\item \emph{correct}: the scorer matches it in the answer.
+\item \emph{not extracted}: its string is absent from every chunk.
+\item \emph{not retrieved}: it is in the corpus but not in the prompt the model saw.
+\item \emph{LLM missed}: it was in the prompt, but the model left it out.
+\end{itemize}
+A few lenient matches on absent strings count as correct, so ``not extracted'' varies slightly across runs. Fig.~\ref{fig:fail} shows the result.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, bar width=7pt, width=0.80\columnwidth, height=5.6cm,
+  y dir=reverse, fd names, ytick=data,
+  xmin=0, xmax=218, xlabel={reference indicators (of 218)},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none},
+  legend cell align=left,
+]
+\plotFdCorrect{fill=cok, draw=none}
+\plotFdMissed{fill=cmiss, draw=none}
+\plotFdNotRetrieved{fill=cret, draw=none}
+\plotFdNotExtracted{fill=cext, draw=none}
+\legend{correct, LLM missed (in prompt), not retrieved, not extracted}
+\end{axis}
+\end{tikzpicture}
+\caption{Fate of each reference indicator. Most of the small model's losses are evidence it was given but did not report. Hybrid retrieval cuts that number from 70 to 51, which suggests better-ranked evidence is easier for it to use. For Claude, raising $k$ to 11 removes most retrieval misses.}
+\label{fig:fail}
+\end{figure}
+
+Three findings stand out. First, \textbf{the small model's bottleneck is reasoning, not retrieval}. Llama~3.1 8B misses 70 indicators that were in its prompt, against 13--14 for the strong models. Hybrid retrieval cuts this to 51 even though only two more indicators enter the prompt. At $k{=}7$ the hybrid ranking puts the indicator chunk earlier in 62 cases and later in 42 (of 157 indicators found by both rankings). This suggests that the order and focus of the context, and not only its coverage, affect a small model. Second, \textbf{for strong models no single stage dominates}. Of Claude's 34 misses at $k{=}7$, 15 were not retrieved, 13 were in the prompt but left out, and 6 were never extracted. Retrieval is the part that is easiest to fix: at $k{=}11$ only 4 indicators are not retrieved. Third, 6--12 indicators (depending on the run) are \textbf{absent from the aggregated data}. No retriever can recover these; recovering them would need broader aggregation queries, the paper's ``query coverage'' failure mode~\cite{cadet2026rag}.
+
+\subsection{Negative result: hybrid retrieval does not help strong models}
+Hybrid retrieval puts more indicators into Claude's prompt (13 not retrieved vs.\ 15), yet Claude reports fewer (19 missed in the prompt vs.\ 13). The decline is not significant, so we cannot attribute it to hybrid retrieval as opposed to run-to-run variation. We also tested and rejected one hypothesis we had proposed: that RRF removes the original pipeline's importance boost for summary chunks. In this benchmark every chunk carries the same ``high'' importance, so the boost has no effect in either mode. A likely explanation is that strong models already infer the relevant evidence from semantically related chunks. Replacing one of those chunks with a keyword match can remove useful context.
+
+\subsection{Run-to-run variance}
+All results come from a single run per configuration. Strong models vary little: only 9--12 questions change between retrieval modes. The 8B model varies more. In an earlier run of the same comparison, made with the first version of our benchmark script, Llama~3.1 8B went from 59.4\% to 63.8\% (+4.5, 20 better/12 worse, Wilcoxon $p{=}0.25$). In separate runs of one \texttt{fake\_auth} question set, the same model scored 56\% and 77\%. The direction of the hybrid gain for the small model is consistent across runs, but its size (5--10 points) is uncertain. Multiple seeds would be needed to pin it down.
+
+\subsection{Limitations of the verifier and the tool}
+\textbf{Verified is not the same as correct.} The verifier checks that an indicator \emph{occurs} in the evidence, not that it answers the question. For Claude Sonnet~5.5 (vector), 228 answer items were marked verified, and 170 of them matched a reference indicator. Many of the rest are plausible extra indicators that are not in the reference list, but some are wrong answers built from real strings. \textbf{False alarms on obfuscated evidence.} Suricata signatures write domains in defanged form (\texttt{skigimeetroc .com}, with a space). Both strong models correctly reported \texttt{skigimeetroc.com} from such an alert, and the verifier marked it unverified. Abstract answers such as ``confidentiality'' (a question about the CIA triad) cannot be checked at all. \textbf{Severity is advisory.} The severity level is an LLM judgement against a rubric. We have not evaluated it against expert labels. \textbf{Scope.} The benchmark contains 17 historical scenarios with 13--16 chunks each, so retrieval is unusually easy. Hybrid retrieval should matter more on larger corpora, but we have not tested that. The tokenizer and embedding model assume English-language logs.
+
+% =====================================================================
+\section{Conclusion and Future Work}
+% =====================================================================
+We reproduced a RAG pipeline for security incident analysis, added hybrid sparse--dense retrieval, and built an evidence-checking analyst tool. Hybrid retrieval clearly helps a small local model: about 10 points of answer recall, with significance in a paired test. A model that can run on one consumer GPU then becomes a more usable option for sites that cannot send logs to a cloud API. It gives no gain for strong cloud models. For those models, raising $k$ is the more effective lever, and Claude Sonnet~5.5 at $k{=}11$ reaches 94.9\% recall. We also found that a model-selection bug in the released code likely depressed the published OpenAI results.
+
+Future work: (1) repeat each configuration with several seeds and report confidence intervals per model; (2) learn the fusion weight per model, or route between vector and hybrid retrieval per question; (3) extend the verifier to normalize defanged indicators and to check that an indicator is relevant to the question, not merely present; (4) evaluate severity labels against analyst judgements; (5) test on larger, live log corpora where retrieval is harder.
+
+\section*{Reproducibility}
+Code, prompts, all LLM reports and the analysis scripts are in the repository. In the folder \texttt{report/analysis}, the scripts recompute our reported results from the saved LLM reports and regenerate the tables and plots. The README maps each result to the script that produces it.
+
+\section*{Acknowledgment}
+This work builds on the code and data released by Cadet et al.~\cite{cadet2026rag} under the MIT License.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
