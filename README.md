@@ -52,7 +52,7 @@ I would rate it:
 
 # Code in This Repository
 
-This repository builds on the open-source code of *Retrieval-Augmented LLMs for Security Incident Analysis* (CAIS 2026, MIT License; see [LICENSE](LICENSE) and [ORIGINAL_README.md](ORIGINAL_README.md)).
+This repository builds on the open-source code of *Retrieval-Augmented LLMs for Security Incident Analysis* (CAIS 2026, MIT License; see [LICENSE](LICENSE) and the [original repository](https://github.com/neu-nds2/llm-sec-incident-analysis)).
 
 | Path | Contents |
 |---|---|
