@@ -7,7 +7,7 @@ import json, sys, time
 from pathlib import Path
 import requests
 
-ROOT = Path(r"C:\Users\wanch\Desktop\llm-sec-incident-analysis-main\llm-sec-incident-analysis-main")
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scoring"))
 import analyze_cross_source as a  # noqa: E402
 
