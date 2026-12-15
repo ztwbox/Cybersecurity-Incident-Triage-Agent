@@ -61,7 +61,7 @@ This repository builds on the open-source code of *Retrieval-Augmented LLMs for 
 | `evaluation/` | 17 malware-traffic scenarios with questions, reference answers and LLM reports |
 | `scoring/` | Recall scoring scripts and the paper's result tables |
 | `log_extraction/` | Elasticsearch / Security Onion query scripts |
-| `slides/` | Presentation deck, speaker script and benchmark data |
+| `report/` | Final report (PDF and LaTeX source), figures, and the scripts that compute its results |
 
 ## Quick start (Windows)
 
@@ -72,3 +72,22 @@ chatbot\start_chatbot.bat
 ```
 
 Cloud models need an API key in `llm_analyzer\keys\` (for example `anthropic.txt`). That folder is git-ignored and must never be committed.
+
+## Final report and how to reproduce its results
+
+The final report is [report/main.pdf](report/main.pdf) (LaTeX source in `report/main.tex`, IEEE conference format). [2-minute video demo](https://drive.google.com/file/d/1frVgWs3zSfX8Wo4A6to4hPwyWBH0bOnQ/view?usp=sharing). Its results, tables and plots are recomputed from files in this repository:
+
+| Result in the report | How to reproduce | Needs an LLM? |
+|---|---|---|
+| Retrieval recall vs. *k*, vector vs. hybrid (Fig. 3) | `venv\Scripts\python.exe chatbot\eval_retrieval.py` | No |
+| LLM runs behind Tables I–II and Figs. 4–6 (reports in `evaluation\<scenario>\llm_reports_cmp\`) | `venv\Scripts\python.exe chatbot\run_retrieval_comparison.py --provider ollama --model llama3.1:8b --tag llama8b --mode hybrid` (repeat per model and mode; `--k 9` / `--k 11` for the depth ablation) | Yes |
+| Answer recall per run and per scenario | `venv\Scripts\python.exe chatbot\score_retrieval_comparison.py` | No |
+| All report numbers: significance tests, failure decomposition, verifier statistics → `report\analysis\results.json` | `venv\Scripts\python.exe report\analysis\analyze_results.py` | No |
+| Supporting checks quoted in the text: chunk ranks, vector-mode fidelity, earlier run, identical GPT reports | `venv\Scripts\python.exe report\analysis\supporting_checks.py` | No |
+| LaTeX tables and plot data (`report\generated\`) | `venv\Scripts\python.exe report\analysis\make_tables.py` | No |
+| Architecture figure (Fig. 1) | `tectonic -X compile report\figures\architecture.tex` | No |
+| Report PDF | in `report\`: `tectonic -X compile main.tex` | No |
+
+The saved LLM reports are committed, so every step except `run_retrieval_comparison.py` runs offline in a few minutes. Set `PYTHONUTF8=1` on Windows before running the analysis scripts. The report was compiled with [Tectonic](https://tectonic-typesetting.github.io) 0.17; any TeX Live or MiKTeX installation with `pdflatex`/`xelatex` and BibTeX also works.
+
+Model mapping used in the report: `llama8b` = Llama 3.1 8B (Ollama, local), `gpt52` = GPT-5.2, `sonnet55` = Claude Sonnet 5.5. Files tagged `anthropic`, `openai_gpt52` and `ollama` in `evaluation\<scenario>\llm_reports\` are the original paper's released reports.
